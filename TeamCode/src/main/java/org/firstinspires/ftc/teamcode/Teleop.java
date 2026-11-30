@@ -67,7 +67,7 @@ public class Teleop extends LinearOpMode {
                 driveTrain.MechanumDriverCentric();
                 shooter.Simple();
                 intake.Simple();
-                turret.WebcamTracking(aprilTagHandler.targetCluster.ftcPose);
+                turret.Simple();
                 Telemetry();
             }
         }
@@ -80,11 +80,15 @@ public class Teleop extends LinearOpMode {
 
         telemetry.addData("Shooter RPM", shooter.shooter1.getVelocity());
 
-        telemetry.addData("Cluster Range", aprilTagHandler.targetCluster.ftcPose.range);
+        if (aprilTagHandler.targetCluster != null) {
 
-        telemetry.addData("Cluster Bearing", aprilTagHandler.targetCluster.ftcPose.bearing);
+            telemetry.addData("Cluster Range", aprilTagHandler.targetCluster.ftcPose.range);
 
-        telemetry.addData("Cluster Yaw", aprilTagHandler.targetCluster.ftcPose.yaw);
+            telemetry.addData("Cluster Bearing", aprilTagHandler.targetCluster.ftcPose.bearing);
+
+            telemetry.addData("Cluster Yaw", aprilTagHandler.targetCluster.ftcPose.yaw);
+
+        }
 
         telemetry.update();
 

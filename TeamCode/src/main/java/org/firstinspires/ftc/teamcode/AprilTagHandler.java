@@ -15,7 +15,7 @@ public class AprilTagHandler {
     private WebcamName webcam;
     public AprilTagClusterDetection targetCluster;
     public enum Color {RED, BLUE};
-    public Color teamColor = Color.RED;
+    public Color teamColor = Color.BLUE;
 
     public AprilTagHandler(WebcamName webcam) {
 
@@ -28,9 +28,9 @@ public class AprilTagHandler {
                 .addProcessor(aprilTag)
                 .build();
 
-        ExposureControl exposureControl = visionPortal.getCameraControl(ExposureControl.class);
+        /*ExposureControl exposureControl = visionPortal.getCameraControl(ExposureControl.class);
         exposureControl.setMode(ExposureControl.Mode.Manual);
-        exposureControl.setExposure(8, TimeUnit.MILLISECONDS);
+        exposureControl.setExposure(8, TimeUnit.MILLISECONDS);*/
 
     }
 
