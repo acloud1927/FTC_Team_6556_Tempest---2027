@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -27,7 +28,7 @@ public class Turret {
 
         this.turret.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         this.turret.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        this.turret.setDirection(DcMotor.Direction.FORWARD);
+        this.turret.setDirection(DcMotor.Direction.REVERSE);
     }
 
     public void Simple() {
@@ -49,21 +50,31 @@ public class Turret {
         // limelight angle + arcTan(pose Z, pose D) + a few more degrees
     }
 
-    public void WebcamTracking (AprilTagPoseFtc targetPose) {
+    public void SimpleWebcamTracking (AprilTagPoseFtc targetPose) {
+
+        this.turret.setPower(targetPose.yaw * 0.01);
+
+    }
+
+    public void PDWebcamTracking (AprilTagPoseFtc targetPose) {
         long now = System.nanoTime();
         double dTime = (this.lastTime == 0) ? 0.0 : (now - this.lastTime) / 1_000_000_000.0;
         this.lastTime = now;
 
         List<Double> output = Control.Loop(
                 List.of(Control.LoopFactors.P, Control.LoopFactors.D),
-                List.of(1.0, 0.0),
+                List.of(0.01, 0.00000),
                 0,
-                targetPose.bearing,
+                targetPose.yaw,
                 dTime,
                 this.lastError);
 
         this.turret.setPower(output.get(0));
         this.lastError = output.get(1);
+    }
+
+    public void idleBehavior() {
+        this.turret.setPower(0);
     }
 
 }

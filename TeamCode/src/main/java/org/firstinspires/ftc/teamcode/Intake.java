@@ -7,12 +7,12 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 public class Intake {
 
-    public DcMotor intake;
+    public DcMotorEx intake;
     public Servo rightBlocker;
     public Servo leftBlocker;
     public Gamepad gamepad;
 
-    public Intake(DcMotor intake, Servo rightBlocker, Servo leftBlocker, Gamepad gamepad) {
+    public Intake(DcMotorEx intake, Servo rightBlocker, Servo leftBlocker, Gamepad gamepad) {
         this.intake = intake;
         this.rightBlocker = rightBlocker;
         this.leftBlocker = leftBlocker;
@@ -26,9 +26,9 @@ public class Intake {
 
     public void Simple() {
         if (gamepad.right_trigger > 0) {
-            this.intake.setPower(1);
+            this.intake.setVelocity(950);
         } else if (gamepad.right_bumper) {
-            this.intake.setPower(-1);
+            this.intake.setPower(-0.4);
         } else {
             this.intake.setPower(0);
         }

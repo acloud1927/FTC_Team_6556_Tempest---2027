@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import android.util.Size;
+
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
@@ -22,9 +24,11 @@ public class AprilTagHandler {
         this.webcam = webcam;
 
         aprilTag = new AprilTagProcessor.Builder().build();
+        aprilTag.setDecimation(2);
 
         visionPortal = new VisionPortal.Builder()
                 .setCamera(this.webcam)
+                .setCameraResolution(new Size(320, 240))
                 .addProcessor(aprilTag)
                 .build();
 
@@ -36,6 +40,7 @@ public class AprilTagHandler {
 
     public void getTargetCluster() {
         AprilTagClusterDetection cluster;
+        boolean validTagDetected = false;
         String checkCharacter;
         if (this.teamColor == Color.RED) {
             checkCharacter = "R";
@@ -47,8 +52,13 @@ public class AprilTagHandler {
             cluster = (AprilTagClusterDetection) detection;
             if (Math.abs(cluster.ftcPose.roll) > 90 && cluster.metadata.name.contains(checkCharacter)) {
                 this.targetCluster = cluster;
+                validTagDetected = true;
             }
         }
+        if (!validTagDetected) {
+            this.targetCluster = null;
+        }
+
     }
 
 }

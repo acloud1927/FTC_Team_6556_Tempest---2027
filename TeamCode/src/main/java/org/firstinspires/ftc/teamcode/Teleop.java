@@ -25,14 +25,14 @@ public class Teleop extends LinearOpMode {
         Gamepad driver = gamepad1;
         Gamepad operator = gamepad1;
 
-        driveTrain = new DriveTrain(
+        /*driveTrain = new DriveTrain(
                 hardwareMap.get(DcMotorEx.class, "Back_right"),
                 hardwareMap.get(DcMotorEx.class, "Front_right"),
                 hardwareMap.get(DcMotorEx.class, "Back_left"),
                 hardwareMap.get(DcMotorEx.class, "Front_left"),
                 driver,
                 hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint")
-        );
+        );*/
 
         shooter = new Shooter(
                 hardwareMap.get(DcMotorEx.class, "shooter1"),
@@ -64,10 +64,14 @@ public class Teleop extends LinearOpMode {
         if (opModeIsActive()) {
             while (opModeIsActive()) {
                 aprilTagHandler.getTargetCluster();
-                driveTrain.MechanumDriverCentric();
-                shooter.Simple();
+                //driveTrain.MechanumDriverCentric();
+                shooter.PFFBasic();
                 intake.Simple();
-                turret.Simple();
+                if (aprilTagHandler.targetCluster != null) {
+                    turret.PDWebcamTracking(aprilTagHandler.targetCluster.ftcPose);
+                } else {
+                    turret.idleBehavior();
+                }
                 Telemetry();
             }
         }
@@ -76,9 +80,12 @@ public class Teleop extends LinearOpMode {
 
     private void Telemetry() {
 
-        telemetry.addData("Heading", driveTrain.pinpoint.getHeading(AngleUnit.DEGREES) - driveTrain.angleOffset);
+        //telemetry.addData("Heading", driveTrain.pinpoint.getHeading(AngleUnit.DEGREES) - driveTrain.angleOffset);
 
         telemetry.addData("Shooter RPM", shooter.shooter1.getVelocity());
+        telemetry.addData("Shooter P", shooter.P);
+        telemetry.addData("Shooter FF", shooter.FF);
+
 
         if (aprilTagHandler.targetCluster != null) {
 
