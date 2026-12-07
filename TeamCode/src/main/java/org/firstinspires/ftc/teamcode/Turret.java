@@ -12,14 +12,17 @@ import java.util.List;
 
 public class Turret {
 
-    public DcMotor turret;
+    public DcMotorEx turret;
     public Servo hoodRight;
     public Servo hoodLeft;
     public Gamepad gamepad;
     public double lastError = 0;
     public long lastTime = 0;
+    public double P = 0.01;
+    public double D = 0;
+    public boolean Pselected = true;
 
-    public Turret(DcMotor turret, Servo hoodRight, Servo hoodLeft, Gamepad gamepad) {
+    public Turret(DcMotorEx turret, Servo hoodRight, Servo hoodLeft, Gamepad gamepad) {
         this.turret = turret;
         this.hoodRight = hoodRight;
         this.hoodLeft = hoodLeft;
@@ -63,7 +66,7 @@ public class Turret {
 
         List<Double> output = Control.Loop(
                 List.of(Control.LoopFactors.P, Control.LoopFactors.D),
-                List.of(0.01, 0.00000),
+                List.of(this.P, this.D),
                 0,
                 targetPose.yaw,
                 dTime,
@@ -71,6 +74,16 @@ public class Turret {
 
         this.turret.setPower(output.get(0));
         this.lastError = output.get(1);
+
+        if (Pselected) {
+            if (gamepad.yWasPressed()) {this.P +=0.01;} else if (gamepad.aWasPressed()) {this.P -=0.01;}
+        } else {
+            if (gamepad.yWasPressed()) {this.D +=0.00001;} else if (gamepad.aWasPressed()) {this.D -=0.00001;}
+        }
+
+        if (gamepad.bWasPressed()) {
+            Pselected = !Pselected;
+        }
     }
 
     public void idleBehavior() {

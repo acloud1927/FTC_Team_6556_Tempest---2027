@@ -25,14 +25,14 @@ public class Teleop extends LinearOpMode {
         Gamepad driver = gamepad1;
         Gamepad operator = gamepad1;
 
-        /*driveTrain = new DriveTrain(
+        driveTrain = new DriveTrain(
                 hardwareMap.get(DcMotorEx.class, "Back_right"),
                 hardwareMap.get(DcMotorEx.class, "Front_right"),
                 hardwareMap.get(DcMotorEx.class, "Back_left"),
                 hardwareMap.get(DcMotorEx.class, "Front_left"),
                 driver,
                 hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint")
-        );*/
+        );
 
         shooter = new Shooter(
                 hardwareMap.get(DcMotorEx.class, "shooter1"),
@@ -48,7 +48,7 @@ public class Teleop extends LinearOpMode {
         );
 
         turret = new Turret(
-                hardwareMap.get(DcMotor.class, "turret"),
+                hardwareMap.get(DcMotorEx.class, "turret"),
                 hardwareMap.get(Servo.class, "right_hood"),
                 hardwareMap.get(Servo.class, "left_hood"),
                 operator
@@ -64,7 +64,7 @@ public class Teleop extends LinearOpMode {
         if (opModeIsActive()) {
             while (opModeIsActive()) {
                 aprilTagHandler.getTargetCluster();
-                //driveTrain.MechanumDriverCentric();
+                driveTrain.MechanumDriverCentric();
                 shooter.PFFBasic();
                 intake.Simple();
                 if (aprilTagHandler.targetCluster != null) {
@@ -80,11 +80,19 @@ public class Teleop extends LinearOpMode {
 
     private void Telemetry() {
 
-        //telemetry.addData("Heading", driveTrain.pinpoint.getHeading(AngleUnit.DEGREES) - driveTrain.angleOffset);
+        telemetry.addData("Heading", driveTrain.pinpoint.getHeading(AngleUnit.DEGREES) - driveTrain.angleOffset);
+        telemetry.addData("FrontLeft", driveTrain.Front_left.getPower());
+        telemetry.addData("FrontRight", driveTrain.Front_right.getPower());
+        telemetry.addData("BackLeft", driveTrain.Back_left.getPower());
+        telemetry.addData("BackRight", driveTrain.Back_right.getPower());
+
+        telemetry.addData("Turret Position", turret.turret.getCurrentPosition());
+        telemetry.addData("Turret P", turret.P);
+        telemetry.addData("Turret D", turret.D);
 
         telemetry.addData("Shooter RPM", shooter.shooter1.getVelocity());
-        telemetry.addData("Shooter P", shooter.P);
-        telemetry.addData("Shooter FF", shooter.FF);
+        //telemetry.addData("Shooter P", shooter.P);
+        //telemetry.addData("Shooter FF", shooter.FF);
 
 
         if (aprilTagHandler.targetCluster != null) {

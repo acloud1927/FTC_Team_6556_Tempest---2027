@@ -45,6 +45,8 @@ public class DriveTrain {
 
         this.Back_left.setDirection(DcMotor.Direction.REVERSE);
         this.Front_left.setDirection(DcMotor.Direction.REVERSE);
+        //this.Back_right.setDirection(DcMotor.Direction.REVERSE);
+        //this.Front_right.setDirection(DcMotor.Direction.REVERSE);
 
     }
 
@@ -53,10 +55,10 @@ public class DriveTrain {
         this.pinpoint.update();
 
         double y = gamepad.left_stick_y;
-        double x = -gamepad.left_stick_x;
+        double x = gamepad.left_stick_x;
         double direction = gamepad.right_stick_x;
 
-        double heading = this.pinpoint.getHeading(AngleUnit.RADIANS) - angleOffset;
+        double heading = -this.pinpoint.getHeading(AngleUnit.RADIANS) - angleOffset;
 
         if (gamepad.a && !this.previousA) {
             this.angleOffset = this.pinpoint.getHeading(AngleUnit.RADIANS);
@@ -68,8 +70,8 @@ public class DriveTrain {
 
         double denominator = JavaUtil.maxOfList(JavaUtil.createListWith(1, direction + dy + dx));
 
-        this.Back_left.setPower((dy + (-dx - direction)) * denominator);
-        this.Front_left.setPower((dy - (-dx + direction)) * denominator);
+        this.Back_left.setPower((dy + (dx - direction)) * denominator);
+        this.Front_left.setPower((dy - (dx + direction)) * denominator);
         this.Back_right.setPower((dy - (dx - direction)) * denominator);
         this.Front_right.setPower((dy + dx + direction) * denominator);
     }
@@ -111,12 +113,12 @@ public class DriveTrain {
         float forward;
         double denominator;
 
-        Turn = gamepad.right_stick_x;
-        Strafe = -gamepad.left_stick_x;
-        forward = gamepad.left_stick_y;
+        Turn = gamepad.right_stick_x;// gamepad.right_stick_x;//righty
+        Strafe = gamepad.left_stick_x;//-gamepad.left_stick_x;//rightx
+        forward = gamepad.left_stick_y;//leftx
         denominator = JavaUtil.maxOfList(JavaUtil.createListWith(1, Turn + forward + Strafe));
-        Back_left.setPower((forward + (-Strafe - Turn)) * denominator);
-        Front_left.setPower((forward - (-Strafe + Turn)) * denominator);
+        Back_left.setPower((forward + (Strafe - Turn)) * denominator);
+        Front_left.setPower((forward - (Strafe + Turn)) * denominator);
         Back_right.setPower((forward - (Strafe - Turn)) * denominator);
         Front_right.setPower((forward + Strafe + Turn) * denominator);
     }
