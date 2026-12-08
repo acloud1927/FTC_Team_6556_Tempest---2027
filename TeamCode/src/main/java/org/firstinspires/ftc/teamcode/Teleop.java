@@ -17,7 +17,7 @@ public class Teleop extends LinearOpMode {
     private Shooter shooter;
     private Intake intake;
     private Turret turret;
-    private AprilTagHandler aprilTagHandler;
+    private TargetHandler targetHandler;
 
     @Override
     public void runOpMode() {
@@ -54,8 +54,9 @@ public class Teleop extends LinearOpMode {
                 operator
         );
 
-        aprilTagHandler = new AprilTagHandler(
-                hardwareMap.get(WebcamName.class, "Webcam 1")
+        targetHandler = new TargetHandler(
+                hardwareMap.get(WebcamName.class, "Webcam 1"),
+                hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint")
         );
 
         waitForStart();
@@ -63,15 +64,16 @@ public class Teleop extends LinearOpMode {
 
         if (opModeIsActive()) {
             while (opModeIsActive()) {
-                aprilTagHandler.getTargetCluster();
+                targetHandler.getTargetCluster();
                 driveTrain.MechanumDriverCentric();
                 shooter.PFFBasic();
                 intake.Simple();
-                if (aprilTagHandler.targetCluster != null) {
-                    turret.PDWebcamTracking(aprilTagHandler.targetCluster.ftcPose);
+                /*if (targetHandler.targetCluster != null) {
+                    turret.PDWebcamTracking(targetHandler.targetCluster.ftcPose);
                 } else {
                     turret.idleBehavior();
-                }
+                }*/
+                turret.Simple();
                 Telemetry();
             }
         }
@@ -95,13 +97,13 @@ public class Teleop extends LinearOpMode {
         //telemetry.addData("Shooter FF", shooter.FF);
 
 
-        if (aprilTagHandler.targetCluster != null) {
+        if (targetHandler.targetCluster != null) {
 
-            telemetry.addData("Cluster Range", aprilTagHandler.targetCluster.ftcPose.range);
+            telemetry.addData("Cluster Range", targetHandler.targetCluster.ftcPose.range);
 
-            telemetry.addData("Cluster Bearing", aprilTagHandler.targetCluster.ftcPose.bearing);
+            telemetry.addData("Cluster Bearing", targetHandler.targetCluster.ftcPose.bearing);
 
-            telemetry.addData("Cluster Yaw", aprilTagHandler.targetCluster.ftcPose.yaw);
+            telemetry.addData("Cluster Yaw", targetHandler.targetCluster.ftcPose.yaw);
 
         }
 

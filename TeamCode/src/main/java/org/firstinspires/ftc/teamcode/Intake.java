@@ -26,7 +26,7 @@ public class Intake {
 
     public void Simple() {
         if (gamepad.right_trigger > 0) {
-            this.intake.setVelocity(950);
+            this.intake.setVelocity(1100);
         } else if (gamepad.right_bumper) {
             this.intake.setPower(-0.4);
         } else {

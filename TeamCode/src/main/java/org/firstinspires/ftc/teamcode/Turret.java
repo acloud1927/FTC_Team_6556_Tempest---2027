@@ -18,7 +18,7 @@ public class Turret {
     public Gamepad gamepad;
     public double lastError = 0;
     public long lastTime = 0;
-    public double P = 0.01;
+    public double P = 0.025;
     public double D = 0;
     public boolean Pselected = true;
 

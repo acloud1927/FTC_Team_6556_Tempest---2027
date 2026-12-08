@@ -57,7 +57,7 @@ public class Shooter {
         List<Double> output = Control.Loop(
                 List.of(Control.LoopFactors.P, Control.LoopFactors.FF),
                 List.of(P, FF),
-                1100,
+                1060,
                 this.shooter1.getVelocity(),
                 dTime,
                 this.lastError);
