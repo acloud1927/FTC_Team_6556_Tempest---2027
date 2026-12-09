@@ -21,14 +21,12 @@ public class Shooter {
     public double FF = 0.0004;
     public boolean Pselected = true;
 
-    public Shooter(DcMotorEx shooter1, DcMotorEx shooter2, Gamepad gamepad) {
+    public Shooter(DcMotorEx shooter1, Gamepad gamepad) {
         this.shooter1 = shooter1;
-        this.shooter2 = shooter2;
 
         this.gamepad = gamepad;
 
         this.shooter1.setDirection(DcMotorEx.Direction.FORWARD);
-        this.shooter2.setDirection(DcMotorEx.Direction.REVERSE);
     }
 
     public void Simple() {
@@ -36,15 +34,12 @@ public class Shooter {
             //this.shooter1.setPower(0.6);
             //this.shooter2.setPower(0.6);
             this.shooter1.setVelocity(1095);
-            this.shooter2.setVelocity(1095);//2200
         } else if (gamepad.left_bumper) {
             //this.shooter1.setPower(-0.4);
             //this.shooter2.setPower(-0.4);
             this.shooter1.setPower(-0.2);
-            this.shooter2.setPower(-0.2);
         } else {
             this.shooter1.setPower(0);
-            this.shooter2.setPower(0);
         }
 
     }

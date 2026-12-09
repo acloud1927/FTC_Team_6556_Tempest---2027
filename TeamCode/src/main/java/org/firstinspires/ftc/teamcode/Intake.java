@@ -26,7 +26,7 @@ public class Intake {
 
     public void Simple() {
         if (gamepad.right_trigger > 0) {
-            this.intake.setVelocity(1100);
+            this.intake.setPower(1);//
         } else if (gamepad.right_bumper) {
             this.intake.setPower(-0.4);
         } else {
@@ -34,15 +34,23 @@ public class Intake {
         }
 
         if (gamepad.y) {
-            this.rightBlocker.setPosition(0.3);
-            this.leftBlocker.setPosition(0);
+            this.openBlock();
         } else if (gamepad.b) {
             this.rightBlocker.setPosition(0.13);
             this.leftBlocker.setPosition(0.17);
         } else {
-            this.rightBlocker.setPosition(0);
-            this.leftBlocker.setPosition(0.3);
+            this.closeBlock();
         }
+    }
+
+    public void openBlock() {
+        this.rightBlocker.setPosition(0.3);
+        this.leftBlocker.setPosition(0);
+    }
+
+    public void closeBlock() {
+        this.rightBlocker.setPosition(0);
+        this.leftBlocker.setPosition(0.3);
     }
 
 }

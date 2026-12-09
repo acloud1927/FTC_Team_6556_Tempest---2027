@@ -36,7 +36,6 @@ public class Teleop extends LinearOpMode {
 
         shooter = new Shooter(
                 hardwareMap.get(DcMotorEx.class, "shooter1"),
-                hardwareMap.get(DcMotorEx.class, "shooter2"),
                 operator
         );
 
@@ -49,8 +48,6 @@ public class Teleop extends LinearOpMode {
 
         turret = new Turret(
                 hardwareMap.get(DcMotorEx.class, "turret"),
-                hardwareMap.get(Servo.class, "right_hood"),
-                hardwareMap.get(Servo.class, "left_hood"),
                 operator
         );
 

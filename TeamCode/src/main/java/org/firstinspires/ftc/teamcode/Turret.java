@@ -22,10 +22,8 @@ public class Turret {
     public double D = 0;
     public boolean Pselected = true;
 
-    public Turret(DcMotorEx turret, Servo hoodRight, Servo hoodLeft, Gamepad gamepad) {
+    public Turret(DcMotorEx turret, Gamepad gamepad) {
         this.turret = turret;
-        this.hoodRight = hoodRight;
-        this.hoodLeft = hoodLeft;
 
         this.gamepad = gamepad;
 
@@ -43,13 +41,13 @@ public class Turret {
             this.turret.setPower(0);
         }
 
-        if (gamepad.dpad_right) {
+       /*if (gamepad.dpad_right) {
             this.hoodRight.setPosition(1);
             this.hoodLeft.setPosition(0);
         } else if (gamepad.dpad_left) {
             this.hoodRight.setPosition(0);//about 90: 120.0 * (1.0 /180.0): 2/3
             this.hoodLeft.setPosition(1);// about 90: 60.0 * (1.0 /180.0): 1/3
-        }
+        }*/
         // limelight angle + arcTan(pose Z, pose D) + a few more degrees
     }
 
