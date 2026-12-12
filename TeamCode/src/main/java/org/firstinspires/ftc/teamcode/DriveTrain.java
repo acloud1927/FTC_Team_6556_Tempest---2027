@@ -59,12 +59,12 @@ public class DriveTrain {
         double x = gamepad.left_stick_x;
         double direction = gamepad.right_stick_x;
 
-        double heading = -this.pinpoint.getHeading(AngleUnit.RADIANS) - angleOffset;
-
         if (gamepad.a && !this.previousA) {
-            this.angleOffset = this.pinpoint.getHeading(AngleUnit.RADIANS);
+            this.angleOffset = -this.pinpoint.getHeading(AngleUnit.RADIANS);
         }
         this.previousA = gamepad.a;
+
+        double heading = -this.pinpoint.getHeading(AngleUnit.RADIANS) - angleOffset;
 
         double dx = x * Math.cos(-heading) - y * Math.sin(-heading);
         double dy = x * Math.sin(-heading) + y * Math.cos(-heading);

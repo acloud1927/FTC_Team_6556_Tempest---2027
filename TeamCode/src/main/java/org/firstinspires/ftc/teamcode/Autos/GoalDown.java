@@ -41,7 +41,7 @@ public class GoalDown extends OpMode {
     private final Pose pickupControl2 = poseFactory.of(47.2271, 101.5007, 0);
     private final Pose pickupControl3 = poseFactory.of(46.2391, 103.4733, 0);
     private final Pose pickupSegment2Heading = poseFactory.of(46.0347, 126.8395, 90);
-    private final Pose park = poseFactory.of(10, 88, 180);
+    private final Pose park = poseFactory.of(12, 88, 180);
     private final Pose parkControl = poseFactory.of(62.9199, 98.9162, 0);
 
 
@@ -51,7 +51,7 @@ public class GoalDown extends OpMode {
     }
 
     private Command lockTurret() {
-        return Command.build().setExecute(() -> turret.turret.setTargetPosition(0));
+        return instant(()-> turret.turret.setTargetPosition(0));
     }
 
     private Command score() {
@@ -79,7 +79,7 @@ public class GoalDown extends OpMode {
     private Command autoRoutine() {
         return parallel(
                 sequential(
-                        waitMs(7000),
+                        waitMs(9000),
                         score(),
                         pickupFlower(),
                         returnToStart(),

@@ -30,7 +30,7 @@ public class Intake {
 
     public void Simple() {
         if (gamepad.right_trigger > 0) {
-            this.intake.setPower(0.85);//
+            this.intake.setPower(0.4);//
         } else if (gamepad.right_bumper) {
             this.intake.setPower(-0.9);
         } else {

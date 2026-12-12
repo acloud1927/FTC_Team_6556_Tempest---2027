@@ -25,6 +25,7 @@ public class Turret {
     public boolean Pselected = true;
     public int upperLimit = 555;
     public int lowerLimit = -370;
+    public double position = 0;
 
     public Turret(DcMotorEx turret, Gamepad gamepad) {
         this.turret = turret;
@@ -40,21 +41,14 @@ public class Turret {
 
     public void Simple() {
         if (gamepad.dpad_left) {
-            this.turret.setPower(0.25);
+            this.position += 10;
         } else if (gamepad.dpad_right) {
-            this.turret.setPower(-0.25);
-        } else {
-            this.turret.setPower(0);
+            this.position -= 10;
         }
 
-       /*if (gamepad.dpad_right) {
-            this.hoodRight.setPosition(1);
-            this.hoodLeft.setPosition(0);
-        } else if (gamepad.dpad_left) {
-            this.hoodRight.setPosition(0);//about 90: 120.0 * (1.0 /180.0): 2/3
-            this.hoodLeft.setPosition(1);// about 90: 60.0 * (1.0 /180.0): 1/3
-        }*/
-        // limelight angle + arcTan(pose Z, pose D) + a few more degrees
+        this.turret.setTargetPosition((int) this.position);
+        this.turret.setPower(0.9);
+
     }
 
     public void SimpleWebcamTracking (AprilTagPoseFtc targetPose) {
@@ -64,7 +58,7 @@ public class Turret {
     }
 
     public void lockTurret() {
-        this.turret.setPower(0.5);
+        this.turret.setPower(0.9);
     }
 
     public void PDWebcamTracking (AprilTagPoseFtc targetPose, boolean enableTuning) {

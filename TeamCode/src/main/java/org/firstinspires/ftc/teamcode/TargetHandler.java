@@ -87,8 +87,7 @@ public class TargetHandler {
 
     }
 
-    public void setRelativePosition() {
-        pinpoint.update();
+    /*public void setRelativePosition() {
         double globalAngle = this.targetCluster.ftcPose.bearing + this.relHeading + 360 * (this.turPosition/1480);
 
         this.relativePosition = new Pose2D(
@@ -98,6 +97,6 @@ public class TargetHandler {
                 AngleUnit.DEGREES,
                 this.relHeading);
         this.pinpoint.setPosition(this.relativePosition);
-    }
+    }*/
 
 }

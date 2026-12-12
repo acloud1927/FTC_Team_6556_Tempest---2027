@@ -67,12 +67,12 @@ public class Teleop extends LinearOpMode {
                 targetHandler.setChosenTarget();
                 targetHandler.relHeading = driveTrain.pinpoint.getHeading(AngleUnit.DEGREES) - driveTrain.angleOffset;
                 driveTrain.MechanumDriverCentric();
-                shooter.PFFBasic(true);
+                shooter.PFFBasic(false);
                 intake.Simple();
                 if (targetHandler.chosenTarget != null) {
                     //turret.SimpleOdometryTracking(targetHandler.chosenTarget, targetHandler.pinpoint.getPosition(), driveTrain.pinpoint.getHeading(AngleUnit.DEGREES));
                 }
-                turret.lockTurret();
+                turret.Simple();
                 Telemetry();
             }
         }
