@@ -7,6 +7,7 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -26,7 +27,7 @@ import org.firstinspires.ftc.teamcode.Turret;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous
-public class BlueUp extends OpMode {
+public class GoalDown extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private Intake intake;
@@ -34,19 +35,19 @@ public class BlueUp extends OpMode {
     private Turret turret;
 
     // Poses
-    private final Pose start = poseFactory.of(87, 133, 270);
-    private final Pose pickupControl1 = poseFactory.of(87.031, 101.3699, 0);
-    private final Pose pickupControl2 = poseFactory.of(133.1688, 99.8585, 0);
-    private final Pose cornerPickup = poseFactory.of(135.1967, 120.713, 94.0498);
-    private final Pose scoreControl1 = poseFactory.of(135.4999, 92.9207, 0);
-    private final Pose scoreControl2 = poseFactory.of(39.1732, 141.5, 0);
-    private final Pose scoreControl3 = poseFactory.of(83.527, 49.1861, 0);
-    private final Pose score = poseFactory.of(83, 2, 90);
-    private final Pose park = poseFactory.of(130, 17, 90);
+    private final Pose start = poseFactory.of(59, 133, 270);
+    private final Pose pickup = poseFactory.of(43, 119.5, 90);
+    private final Pose pickupControl1 = poseFactory.of(58.6017, 89.375, 0);
+    private final Pose pickupControl2 = poseFactory.of(47.2271, 101.5007, 0);
+    private final Pose pickupControl3 = poseFactory.of(46.2391, 103.4733, 0);
+    private final Pose pickupSegment2Heading = poseFactory.of(46.0347, 126.8395, 90);
+    private final Pose park = poseFactory.of(10, 88, 180);
+    private final Pose parkControl = poseFactory.of(62.9199, 98.9162, 0);
+
 
     // Actions
     private Command runShooter() {
-        return Command.build().setExecute(() -> shooter.PFFBasic());
+        return Command.build().setExecute(() -> shooter.PFFBasic(false));
     }
 
     private Command lockTurret() {
@@ -56,27 +57,32 @@ public class BlueUp extends OpMode {
     private Command score() {
         return instant(() -> intake.openBlock()).then(waitMs(2000)).then(instant(() -> intake.intake.setPower(0.85))).then(waitMs(2000)).then(instant(() -> intake.intake.setPower(0))).then(instant(() -> intake.closeBlock()));
     }
-    private Command pickupCorner() {
+
+    public Command pickupFlower() {
         return parallel(
-                follow(follower, Paths.curve(start, pickupControl1, pickupControl2, cornerPickup).tangent()),
-                waitMs(500).then(instant(() -> intake.intake.setPower(1))).then(waitMs(3000)).then(instant(() -> intake.intake.setPower(0)))
+                follow(follower, Paths.curve(start, pickupControl1, pickupControl2, pickupControl3, pickup).heading(Interpolator.piecewise().until(0.5, Interpolator.tangent).until(1, Interpolator.constant(pickupSegment2Heading)))),
+                waitMs(750).then(instant(() -> intake.gate.setPosition(0.53))).then(instant(() -> intake.intake.setPower(1))).then(waitMs(5000)).then(instant(() -> intake.intake.setPower(0)))
         );
     }
 
-    private Command moveToScore() {
-        return follow(follower, Paths.curve(cornerPickup, scoreControl1, scoreControl2, scoreControl3, score).reverseTangent()).then(waitMs(4000));
+    public Command returnToStart() {
+        return parallel(
+                follow(follower, Paths.curve(pickup, pickupControl3, pickupControl2, pickupControl1, start).reverseTangent()),
+                waitMs(1000).then(instant(() -> intake.gate.setPosition(0)))
+        );
     }
 
-    private Command park(){
-        return follow(follower, line(score, park).constant(90));
+    public Command park() {
+        return follow(follower, Paths.curve(start, parkControl, park).tangent());
     }
 
     private Command autoRoutine() {
         return parallel(
                 sequential(
+                        waitMs(7000),
                         score(),
-                        pickupCorner(),
-                        moveToScore(),
+                        pickupFlower(),
+                        returnToStart(),
                         score(),
                         park()
                 ),
@@ -98,6 +104,7 @@ public class BlueUp extends OpMode {
                 hardwareMap.get(DcMotorEx.class, "intake"),
                 hardwareMap.get(Servo.class, "right_blocker"),
                 hardwareMap.get(Servo.class, "left_blocker"),
+                hardwareMap.get(Servo.class, "gate"),
                 gamepad1
         );
 

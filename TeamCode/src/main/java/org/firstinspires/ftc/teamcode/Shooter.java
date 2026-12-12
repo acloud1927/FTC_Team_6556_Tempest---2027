@@ -16,10 +16,12 @@ public class Shooter {
     public Gamepad gamepad;
     public double lastError = 0;
     public long lastTime = 0;
-
-    public double P = 0.005;
+    public double P = 0.0065;
     public double FF = 0.0004;
-    public boolean Pselected = true;
+    public double RPM = 1068;
+    public enum tuningVars {P, FF, RPM};
+    public tuningVars tuningVar = tuningVars.P;
+
 
     public Shooter(DcMotorEx shooter1, Gamepad gamepad) {
         this.shooter1 = shooter1;
@@ -44,7 +46,7 @@ public class Shooter {
 
     }
 
-    public void PFFBasic() {
+    public void PFFBasic(boolean enableTuning) {
         long now = System.nanoTime();
         double dTime = (this.lastTime == 0) ? 0.0 : (now - this.lastTime) / 1_000_000_000.0;
         this.lastTime = now;
@@ -52,7 +54,7 @@ public class Shooter {
         List<Double> output = Control.Loop(
                 List.of(Control.LoopFactors.P, Control.LoopFactors.FF),
                 List.of(P, FF),
-                1060,
+                this.RPM,
                 this.shooter1.getVelocity(),
                 dTime,
                 this.lastError);
@@ -60,14 +62,38 @@ public class Shooter {
         this.shooter1.setPower(output.get(0));
         this.lastError = output.get(1);
 
-        if (Pselected) {
-            if (gamepad.yWasPressed()) {this.P +=0.0001;} else if (gamepad.aWasPressed()) {this.P -=0.0001;}
-        } else {
-            if (gamepad.yWasPressed()) {this.FF +=0.00001;} else if (gamepad.aWasPressed()) {this.FF -=0.00001;}
-        }
+        if (enableTuning) {
 
-        if (gamepad.bWasPressed()) {
-            Pselected = !Pselected;
+            if (tuningVar == tuningVars.P) {
+                if (gamepad.dpad_left) {
+                    this.P += 0.0001;
+                } else if (gamepad.dpad_right) {
+                    this.P -= 0.0001;
+                }
+                if (gamepad.bWasPressed()) {
+                    tuningVar = tuningVars.FF;
+                }
+            } else if (tuningVar == tuningVars.FF){
+                if (gamepad.dpad_left) {
+                    this.FF += 0.000001;
+                } else if (gamepad.dpad_right) {
+                    this.FF -= 0.000001;
+                }
+                if (gamepad.bWasPressed()) {
+                    tuningVar = tuningVars.RPM;
+                }
+            } else if (tuningVar == tuningVars.RPM){
+                if (gamepad.dpad_left) {
+                    this.RPM += 0.01;
+                } else if (gamepad.dpad_right) {
+                    this.RPM -= 0.01;
+                }
+                if (gamepad.bWasPressed()) {
+                    tuningVar = tuningVars.P;
+                }
+            }
+
+
         }
 
     }

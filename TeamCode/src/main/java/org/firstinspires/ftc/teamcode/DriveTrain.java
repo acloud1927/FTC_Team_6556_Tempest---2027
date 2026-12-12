@@ -32,6 +32,7 @@ public class DriveTrain {
 
         this.pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         this.pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        this.pinpoint.recalibrateIMU();
 
         this.Front_right.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         this.Front_left.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -74,6 +75,7 @@ public class DriveTrain {
         this.Front_left.setPower((dy - (dx + direction)) * denominator);
         this.Back_right.setPower((dy - (dx - direction)) * denominator);
         this.Front_right.setPower((dy + dx + direction) * denominator);
+
     }
 
     public void MechanumHeadingLock() {
