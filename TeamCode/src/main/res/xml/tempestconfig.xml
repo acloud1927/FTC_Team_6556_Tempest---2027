@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<Robot type="FirstInspires-FTC">
+    <!-- Control Hub uses serialNumber="(embedded)" and default parentModuleAddress="173" or "2" -->
+    <LynxUsbDevice name="Control Hub Portal" serialNumber="(embedded)" parentModuleAddress="173">
+
+        <!-- Primary Control Hub -->
+        <LynxModule name="Control Hub" port="173">
+            <!-- Built-in IMU is always port 0, bus 0 -->
+            <LynxEmbeddedIMU name="imu" port="0" bus="0" />
+            <goBILDA_Pinpoint name="pinpoint" port="0" bus="1" />
+
+            <!-- DC Motors (Ports 0-3) -->
+            <RevRoboticsUltraplanetaryHdHexMotor  name="Front_right" port="0" />
+            <RevRoboticsUltraplanetaryHdHexMotor  name="Back_right" port="1" />
+            <RevRoboticsUltraplanetaryHdHexMotor  name="Back_left" port="2" />
+            <RevRoboticsUltraplanetaryHdHexMotor  name="Front_left" port="3" />
+
+            <!-- Servos (Ports 0-5) -->
+            <Servo name="right_blocker" port="5" />
+
+        </LynxModule>
+
+        <!-- Optional Secondary Expansion Hub (connected via RS485) -->
+        <LynxModule name="Expansion Hub 8" port="2">
+            <RevRoboticsUltraplanetaryHdHexMotor name="intake" port="1" />
+            <RevRoboticsUltraplanetaryHdHexMotor name="shooter1" port="2" />
+            <goBILDAgoBILDA5202SeriesMotor name="turret" port="3" />
+            <Servo name="gate" port="4" />
+            <Servo name="left_blocker" port="5" />
+        </LynxModule>
+
+    </LynxUsbDevice>
+
+    <!-- Optional USB Webcam -->
+    <Webcam name="Webcam 1" serialNumber="AD77ED40" />
+</Robot>

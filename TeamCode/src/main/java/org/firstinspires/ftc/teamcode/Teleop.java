@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -61,18 +62,18 @@ public class Teleop extends LinearOpMode {
 
         waitForStart();
 
+        targetHandler.setStartingPosition();
 
         if (opModeIsActive()) {
             while (opModeIsActive()) {
                 targetHandler.setChosenTarget();
                 targetHandler.relHeading = driveTrain.pinpoint.getHeading(AngleUnit.DEGREES) - driveTrain.angleOffset;
                 driveTrain.MechanumDriverCentric();
-                shooter.PFFBasic(true);
+                shooter.PFFBasic(false);
                 intake.Simple();
                 if (targetHandler.chosenTarget != null) {
-                    //turret.SimpleOdometryTracking(targetHandler.chosenTarget, targetHandler.pinpoint.getPosition(), driveTrain.pinpoint.getHeading(AngleUnit.DEGREES));
+                    turret.SimpleOdometryTracking(targetHandler.chosenTarget, targetHandler.pinpoint.getPosition(), driveTrain.pinpoint.getHeading(AngleUnit.DEGREES));
                 }
-                turret.lockTurret();
                 Telemetry();
             }
         }
@@ -82,8 +83,8 @@ public class Teleop extends LinearOpMode {
     private void Telemetry() {
 
         telemetry.addData("Heading", targetHandler.relHeading);
-        telemetry.addData("X", targetHandler.pinpoint.getPosX(DistanceUnit.CM));
-        telemetry.addData("Y", targetHandler.pinpoint.getPosY(DistanceUnit.CM));
+        telemetry.addData("X", targetHandler.pinpoint.getPosX(DistanceUnit.INCH));
+        telemetry.addData("Y", targetHandler.pinpoint.getPosY(DistanceUnit.INCH));
 
         telemetry.addData("Turret Position", turret.turret.getCurrentPosition());
         //telemetry.addData("Turret P", turret.P);
@@ -94,6 +95,8 @@ public class Teleop extends LinearOpMode {
         telemetry.addData("Actual RPM", shooter.shooter1.getVelocity());
         telemetry.addData("Shooter P", shooter.P);
         telemetry.addData("Shooter FF", shooter.FF);
+
+        telemetry.addData("Intake Current", intake.intake.getCurrent(CurrentUnit.AMPS));
 
 
         if (targetHandler.targetCluster != null) {

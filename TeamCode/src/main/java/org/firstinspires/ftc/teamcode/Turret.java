@@ -99,54 +99,13 @@ public class Turret {
     }
 
     public void SimpleOdometryTracking(Pose2D target, Pose2D roboPos, double heading) {
-        double robotAngle = Math.atan2((target.getY(DistanceUnit.INCH) - roboPos.getY(DistanceUnit.INCH)), (target.getX(DistanceUnit.INCH) - roboPos.getX(DistanceUnit.INCH)));
+        double robotAngle = Math.atan2(-((target.getY(DistanceUnit.INCH) - roboPos.getY(DistanceUnit.INCH))), (target.getX(DistanceUnit.INCH) - roboPos.getX(DistanceUnit.INCH)));
         double turretAngle = Math.toDegrees(robotAngle) + (heading - 180);
         double targetPosition = -(((turretAngle + 180) % 360 + 360) % 360 - 180);
         this.turret.setTargetPosition((int) Math.min(Math.max((targetPosition / 360.0) * 1480, this.lowerLimit), this.upperLimit));
-        this.turret.setPower(0.9);
+        this.turret.setPower(0.3);
     }
 
-    public void OdometryTracking(Pose2D target, Pose2D roboPos, double heading) {
-
-        final double ENCODER_SIGN = -1.0;
-
-        double robotAngle = Math.toDegrees(Math.atan2(target.getX(DistanceUnit.INCH) - roboPos.getX(DistanceUnit.INCH), target.getY(DistanceUnit.INCH) - roboPos.getY(DistanceUnit.INCH)));
-
-        // Calculate desired turret angle relative to robot
-        double desiredAngle = robotAngle - heading - 180;
-
-        // Find the closest equivalent angle within mechanical limits
-        double bestTarget = turret.getCurrentPosition();
-        double bestDistance = Double.MAX_VALUE;
-
-        for (int i = -3; i <= 3; i++) {
-
-            double candidateAngle = desiredAngle + (360.0 * i);
-
-            int candidateTicks = (int) Math.round(
-                    candidateAngle * 1480 / -360.0
-            );
-
-            if (candidateTicks >= lowerLimit && candidateTicks <= upperLimit) {
-
-                double distance = Math.abs(candidateTicks - turret.getCurrentPosition());
-
-                if (distance < bestDistance) {
-                    bestDistance = distance;
-                    bestTarget = candidateTicks;
-                }
-            }
-        }
-
-        if (bestDistance != Double.MAX_VALUE) {
-            turret.setTargetPosition((int) bestTarget);
-        }
-
-        turret.setPower(0.9);
-
-    }
-
-
-        public void idleBehavior() {this.turret.setPower(0);}
+    public void idleBehavior() {this.turret.setPower(0);}
 
 }

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import static java.lang.Math.atan;
 
+import com.pedropathing.revhub.localizers.PinpointConfig;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
@@ -19,14 +20,15 @@ public class TargetHandler {
     public AprilTagProcessor aprilTag;
     private WebcamName webcam;
     public GoBildaPinpointDriver pinpoint;
+    public PinpointConfig pinpointConfig;
     public AprilTagClusterDetection targetCluster;
     public double relHeading;
     public double turPosition;
     public Pose2D relativePosition;
     public enum Color {RED, BLUE};
     public Color teamColor = Color.BLUE;
-    public Pose2D target1 = new Pose2D(DistanceUnit.INCH, 86, 84, AngleUnit.DEGREES, 0);
-    public Pose2D target2 = new Pose2D(DistanceUnit.INCH, 86, 54, AngleUnit.DEGREES, 0);
+    public Pose2D target1 = new Pose2D(DistanceUnit.INCH, 86, 182, AngleUnit.DEGREES, 0); //84
+    public Pose2D target2 = new Pose2D(DistanceUnit.INCH, 86, 212, AngleUnit.DEGREES, 0); //54
     public Pose2D chosenTarget = target1;
 
     public TargetHandler(WebcamName webcam, GoBildaPinpointDriver pinpoint) {
@@ -46,8 +48,10 @@ public class TargetHandler {
                 .build();
 
         this.pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        this.pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.FORWARD);
-        this.pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 87, 133, AngleUnit.DEGREES,270));
+        this.pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.REVERSED, GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        this.pinpoint.setOffsets(3.568810290238989, 5.359650258942852, DistanceUnit.INCH);
+        this.pinpoint.resetPosAndIMU();
+
 
         /*ExposureControl exposureControl = visionPortal.getCameraControl(ExposureControl.class);
         exposureControl.setMode(ExposureControl.Mode.Manual);
@@ -55,8 +59,12 @@ public class TargetHandler {
 
     }
 
+    public void setStartingPosition() {
+        this.pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 87, 133, AngleUnit.DEGREES,270));
+    }
+
     public void setChosenTarget() {
-        if (pinpoint.getPosY(DistanceUnit.INCH) >= 70) {
+        if (pinpoint.getPosY(DistanceUnit.INCH) >= 196 ) { //70
             this.chosenTarget = this.target1;
         } else {
             this.chosenTarget = this.target2;
