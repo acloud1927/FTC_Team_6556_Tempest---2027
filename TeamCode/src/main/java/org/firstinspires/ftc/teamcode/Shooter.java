@@ -18,7 +18,7 @@ public class Shooter {
     public long lastTime = 0;
     public double P = 0.0065;
     public double FF = 0.0004;
-    public double RPM = 1068;
+    public double RPM = 1110;
     public enum tuningVars {P, FF, RPM};
     public tuningVars tuningVar = tuningVars.P;
 

@@ -25,7 +25,7 @@ public class Teleop extends LinearOpMode {
     public void runOpMode() {
 
         Gamepad driver = gamepad1;
-        Gamepad operator = gamepad2;
+        Gamepad operator = gamepad1;
 
         driveTrain = new DriveTrain(
                 hardwareMap.get(DcMotorEx.class, "Back_right"),
@@ -67,12 +67,12 @@ public class Teleop extends LinearOpMode {
                 targetHandler.setChosenTarget();
                 targetHandler.relHeading = driveTrain.pinpoint.getHeading(AngleUnit.DEGREES) - driveTrain.angleOffset;
                 driveTrain.MechanumDriverCentric();
-                shooter.PFFBasic(false);
+                shooter.PFFBasic(true);
                 intake.Simple();
                 if (targetHandler.chosenTarget != null) {
                     //turret.SimpleOdometryTracking(targetHandler.chosenTarget, targetHandler.pinpoint.getPosition(), driveTrain.pinpoint.getHeading(AngleUnit.DEGREES));
                 }
-                turret.Simple();
+                turret.lockTurret();
                 Telemetry();
             }
         }
